@@ -4,7 +4,6 @@ public class Bullet{
 
     // Keep Fields Public for Access in PlayerController 
     Ellipse2D shot;
-    Player player = new Player();
 
     double x; // upper left x-coordinate
     double y; // upper left y-coordinate
@@ -13,8 +12,8 @@ public class Bullet{
 
         public Bullet(){
 
-            this.x = player.x + (player.width / 2) - 2.5; // center the bullet on the player
-            this.y = player.y + player.height;
+            this.x = Constants.player.x + (Constants.player.width / 2) - 2.5; // center the bullet on the player
+            this.y = Constants.player.y - Constants.player.height;
 
             this.width = 5.0;
             this.height = 5.0;

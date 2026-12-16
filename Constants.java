@@ -1,7 +1,4 @@
-import javax.swing.*;
 import java.util.ArrayList;
-import javax.swing.*;
-import java.awt.*;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.Timer;
@@ -12,55 +9,47 @@ public class Constants {
     public static final int WIDTH = 1000;
     public static final int HEIGHT = 1000;
 
-    // Target Panel Booleans
-    public static boolean targetPanel1;
-    public static boolean targetPanel2;
-    public static boolean targetPanel3;
-    public static boolean targetPanel4;
-
-    // Game Variables
-    public static int level;
-    public static double time;
-    public static double x_position;
-    public static double y_position;
-
     // Panel + Frame
-   
-    public static JPanel panel = new JPanel();
 
-    public static ArrayList <JPanel> targetPanels = new ArrayList<JPanel> ();
-    public static JFrame frame = new JFrame("Space Invaders");
-    public static JPanel targetPanelContainer = new JPanel(new GridLayout(4,1));
+    public static JPanel panel = new JPanel();
+    public static JFrame frame = new JFrame();
 
     // Player Variables
-    public static int playerHEIGHT = HEIGHT/50;
-    public static int playerWIDTH = WIDTH/50;
-    //Player LinkedList
+    public static int lives = 3;
+    public static int countdown = 35;
+    public static int tick = 2000;
+    public static double counter = 0;
+    public static int ticker = 1;
+    public static int tickerTarget = 384;
+    public static int countdownSubtract = 1;
+
+    public static int powerUpticker = 1;
+    public static int powerUptickerTarget = 400;
+
+    // Player LinkedList
 
     // Target Variables
-    public static int targetHEIGHT = HEIGHT/12;
-    public static int targetWIDTH = WIDTH/12;
+    public static int targetHEIGHT = HEIGHT / 12;
+    public static int targetWIDTH = WIDTH / 12;
 
-    //Game Objects
-    public static Bullet bullet;
-    public static Enemy enemy;
+    // Game Objects
 
-
-    public static EnemyController enemyController;
-    public static PlayerController playerController;
-    
-    public static Shooter shooter;
-    public static Player player;
-
+    public static EnemyController enemyController = new EnemyController();
+    public static PlayerController playerController = new PlayerController();
+    public static Text text = new Text();
+    public static Player player = new Player();
+    public static Shooter shooter = new Shooter();
     public static Timer timer;
-  
+    public static HeartsController heartsController = new HeartsController();
+    public static ClockController clockController = new ClockController();
+    public static PowerUpController powerUpController = new PowerUpController();
+    public static LevelDisplayController levelDisplayController = new LevelDisplayController();
 
+    // Collision Variables
+    public static ArrayList<Bullet> bulletList = new ArrayList<>();
 
-
-    // make a static timer for every class to access and use. 
-    // This will be used to control the game loop and the speed of the game.
-
-    // make a static object for every single class to access and use. 
-    // This will be used to control the game via acess to the same object, its methods, and its attributes.
-
+    // PowerUp Variables
+    public static int speed = 12;
+    public static int level = 1;
+    public static int constantsMod = 180;
 }

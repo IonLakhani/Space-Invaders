@@ -1,79 +1,106 @@
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
-// find a different way to write the main class;
-// write the update methods for the player controller and shooter classes in a way that they can be called in the main class without having to create an instance of the player controller and shooter classes in the main class.
-// write the shooter class that allows the player to shoot bullets when the space bar is pressed. 
-// The bullets should move upwards and disappear when they reach the top of the screen.
-//  The player should be able to shoot multiple bullets at once. 
-// The bullets should be represented as small circles that are drawn on the screen.
-//  The player should be able to move left and right using the arrow keys. 
-// The player should be represented as a rectangle that is drawn on the screen. 
-// The player should not be able to move off the screen. 
-// The player should start in the middle of the screen at the bottom.
-// The player should be able to shoot bullets from the center of the player.
-
-// Create the enemies that move downwards every x amount of time
-// if they go past a certain threshold the player loses
-// They also shoot bullets at a random time interval within a certain range of time intervals
-// they dissapear if they are collided with
-
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.OverlayLayout;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 
 public class Main {
 
+    // add upgrades
+
+    // make the levels get harder (speed + shooting speed)
+
+    // make the shapes of the enemies complex
+
     public static void main(String[] args) {
-
-
         SwingUtilities.invokeLater(() -> {
-
             Dimension size = new Dimension(Constants.WIDTH, Constants.HEIGHT);
 
-            // Game panels
             StarrySky sky = new StarrySky(500);
-            
-            // Every panel needs the same fixed size, or OverlayLayout shrinks it
-            for (JPanel p : new JPanel[] { sky, Constants.playerController }) {
-                p.setPreferredSize(size);
-                p.setMinimumSize(size);
-                p.setMaximumSize(size);
+
+            // Give every overlaid panel identical bounds so OverlayLayout keeps them
+            // aligned
+            JPanel[] gamePanels = {
+                    sky,
+                    Constants.enemyController,
+                    Constants.shooter,
+                    Constants.playerController,
+                    Constants.text,
+                    Constants.clockController,
+                    Constants.heartsController,
+                    Constants.levelDisplayController,
+                    Constants.powerUpController
+            };
+
+            for (JPanel panel : gamePanels) {
+                panel.setPreferredSize(size);
+                panel.setMinimumSize(size);
+                panel.setMaximumSize(size);
+                panel.setAlignmentX(0f);
+                panel.setAlignmentY(0f);
+
             }
 
-            // Only the backdrop is opaque
+            Constants.enemyController.setOpaque(false);
+            Constants.shooter.setOpaque(false);
             Constants.playerController.setOpaque(false);
+            Constants.text.setOpaque(false);
+            Constants.heartsController.setOpaque(false);
+            Constants.clockController.setOpaque(false);
+            Constants.levelDisplayController.setOpaque(false);
+            Constants.powerUpController.setOpaque(false);
 
-            // Overlay container: first added = drawn on top
+            // OverlayLayout draws earlier components on top of later ones
             JPanel container = new JPanel();
             container.setLayout(new OverlayLayout(container));
             container.setBackground(Color.BLACK);
-            container.add(Constants.playerController); // top
-            container.add(sky);              // bottom
 
-        Constants.timer = new Timer(15, new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
+            container.add(Constants.text);
+            container.add(Constants.playerController);
+            container.add(Constants.shooter);
+            container.add(Constants.enemyController);
+            container.add(Constants.clockController);
+            container.add(Constants.powerUpController);
+            container.add(Constants.heartsController);
+            container.add(Constants.levelDisplayController);
+            container.add(sky);
 
-            Constants.playerController.update(); // update method is the movement of the player
-            Constants.shooter.update(); // update method is the movement of the bullets
+            Constants.timer = new Timer(15, new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    Constants.playerController.update();
+                    Constants.shooter.update();
+                    Constants.enemyController.update();
+                    Constants.text.update();
+                    Constants.heartsController.update();
+                    Constants.clockController.update();
+                    Constants.powerUpController.update();
+                    Constants.levelDisplayController.update();
 
-            container.repaint();
-        }
-    });
+                    container.repaint();
 
-Constants.timer.start();
+                    Constants.counter++;
+                    Constants.powerUpticker++;
+                    Constants.countdown -= Constants.countdownSubtract;
+                }
+            });
 
-            // Frame setup (reusing the frame from Constants)
+            Constants.timer.start();
+
             JFrame frame = Constants.frame;
-            frame.setTitle("Starry Sky");
+            frame.setTitle("Space Invaders");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setResizable(false);
             frame.add(container);
-            frame.pack();                    // sizes the window to fit the container
+            frame.pack();
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
 
-            // Must come after setVisible, or the arrow keys won't register
+            // Request focus after the frame is visible so keyboard input works
             Constants.playerController.requestFocusInWindow();
         });
     }
